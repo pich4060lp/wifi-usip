@@ -1,0 +1,69 @@
+from zipfile import ZipFile
+from pathlib import Path
+
+# Crear estructura del archivo HTML
+html_content = """
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gorila enojado</title>
+    <style>
+        body {
+            background-color: #111;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: #f44336;
+        }
+        img {
+            max-width: 90%;
+            height: auto;
+            border: 5px solid #f44336;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+        }
+        p {
+            margin-top: 20px;
+            font-size: 1.2em;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>¿Tienes algo que decir?</h1>
+    <img src="gorila.jpg" alt="Gorila mostrando el dedo">
+    <p>Cuando ya no puedes más... deja que el gorila hable por ti 🦍</p>
+
+</body>
+</html>
+"""
+
+# Crear archivos temporales
+html_path = Path("/mnt/data/index.html")
+img_path = Path("/mnt/data/gorila.jpg")
+zip_path = Path("/mnt/data/gorila_page.zip")
+
+# Guardar HTML
+html_path.write_text(html_content, encoding='utf-8')
+
+# Copiar imagen con nuevo nombre
+source_img = Path("/mnt/data/4ba28ca9-3a1b-4e0f-a151-d68fa6344399.jpg")
+img_path.write_bytes(source_img.read_bytes())
+
+# Crear archivo zip con ambos
+with ZipFile(zip_path, 'w') as zipf:
+    zipf.write(html_path, arcname="index.html")
+    zipf.write(img_path, arcname="gorila.jpg")
+
+zip_path.name  # nombre del archivo ZIP creado
